@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face anti-spoofing · Interactive lab</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1100px;font:16px/1.55 system-ui;background:#f2f6f8;color:#142c42}
+a{color:#00685e}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.05em}h2{margin:0 0 14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+section{background:white;border-radius:18px;padding:24px;min-width:0}
+label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#007a70}
+button,select,input[type=number]{font:inherit;border:1px solid #007a70;background:white;color:#005c54;border-radius:8px;padding:8px;cursor:pointer}
+button.primary{background:#00685e;color:white}button:disabled{opacity:.5}
+canvas{width:100%;height:auto}output{font-weight:bold;color:#00685e}
+table{width:100%;text-align:center;border-spacing:4px}td{background:#e5f4ee;padding:10px}td.error{background:#f4e7dc}
+small{color:#40566b}#result{background:#e5f4ee;padding:14px;border-radius:8px}
+</style>
+<a href="../">← Thesis results</a>
+<h1>Face anti-spoofing lab</h1>
+<p lang="ar" dir="rtl">اختر عينة حقيقية أو قناعًا، ثم شغّل محاكاة الرمش. غيّر عدد الجيران أو أضف ضوضاء إلى المتجه لترى كيف يتغير التصنيف. تُجرى الحسابات داخل المتصفح.</p>
+<main>
+<section>
+<h2>1. Simulate blinks</h2>
+<p>Simulated eye aspect ratio (EAR) per frame. The classifier opens after three valid blinks.</p>
+<label>EAR threshold <output id="thresholdValue"></output><input id="threshold" type="range" min=".1" max=".45" step=".01" value=".3"></label>
+<label>Minimum closed frames <output id="minimumValue"></output><input id="minimum" type="range" min="1" max="8" value="3"></label>
+<label>Simulated closure length <output id="lengthValue"></output><input id="length" type="range" min="1" max="10" value="4"></label>
+<button id="play" class="primary">Simulate 3 blinks</button> <button id="single">One blink</button> <button id="reset">Reset</button>
+<canvas width="520" height="200" id="trace" aria-label="Eye aspect ratio over time"></canvas>
+<p id="state" aria-live="polite"></p>
+<small>Each closure uses EAR 0.18, followed by reopening at 0.36. A still photo is represented by the initial flat trace.</small>
+</section>
+<section>
+<h2>2. Classify a reference sample</h2>
+<p id="loading" role="status">Loading 2,364 feature vectors…</p>
+<label>Sample <input type="number" id="sample" min="1" max="2364" value="1"> <button id="real">Real face</button> <button id="mask">Mask</button></label>
+<label>Neighbors <select id="neighbors"><option>1</option><option>3</option><option>5</option><option>9</option></select></label>
+<label>Feature noise <output id="noiseValue"></output><input id="noise" type="range" min="0" max="200" value="0"></label>
+<p id="result" aria-live="polite"></p>
+<canvas width="520" height="220" id="ranking" aria-label="Nearest neighbors by cosine distance"></canvas>
+<small>Each query excludes its own row. Noise adds a deterministic perturbation relative to the unit vector norm. The original script uses one neighbor and no added noise.</small>
+</section>
+<section>
+<h2>3. Nearest-neighbor distances</h2>
+<canvas id="hist" width="520" height="260" aria-label="Distribution of cosine distances"></canvas>
+<p>Median distance 0.00695. Of 2,364 queries, 62 have a neighbor within 0.000001. Similar frames can make this test easier.</p>
+</section>
+<section>
+<h2>4. Compare evaluations</h2>
+<select id="evaluation"><option>Runtime arrays · leave-one-out</option><option>Thesis · 3DMAD test split</option></select>
+<table><thead><tr><th>Actual</th><th>Predicted real</th><th>Predicted mask</th></tr></thead>
+<tbody><tr><th>Real</th><td></td><td class="error"></td></tr><tr><th>Mask</th><td class="error"></td><td></td></tr></tbody></table>
+<p id="metrics"></p>
+<p>Leave-one-out measures separation within the supplied arrays. Subject identities are unavailable, so this check cannot establish performance on unseen people.</p>
+<a href="analyze.py">Reproduce the analysis with NumPy</a>
+</section>
+</main>
+<script src="lab.js"></script>
+</html>

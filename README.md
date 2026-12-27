@@ -4,6 +4,14 @@
 
 **Identification de personnes par visage, robuste au spoofing** — Aiman Mohammed Ali AL-Fahad and Sidahmed Fayçel Amara, Université des Sciences et de la Technologie d’Oran Mohamed Boudiaf, Telecommunications Networks, 2019–2020. Supervisor M. Keche.
 
+## Interactive lab
+
+[Run the simulation in your browser](https://aiman-alfahad.github.io/face-anti-spoofing-master-thesis/lab/) · [Analysis script](lab/analyze.py)
+
+Choose a real or mask sample, simulate three blinks, then vary the EAR threshold, closure time, number of neighbors and feature noise. The browser computes cosine distances against the other 2,363 rows. The eye trace is simulated. The classifier uses actual reference vectors converted to normalized float32 for the browser.
+
+The leave-one-out check on the supplied arrays correctly classified 1,555 real and 809 mask rows. Among these, 62 have another vector within 0.000001 cosine distance. This is an internal check with possible repeated frames, separate from the thesis test split. Run `python lab/analyze.py` from the root to regenerate the distribution and browser data.
+
 ## Introduction and abstract
 
 A face recognition system can match a photograph or a three-dimensional mask to a registered identity. The thesis asks how a webcam can distinguish these presentations from a live face. It combines blink detection for still photographs with deep facial features and nearest-neighbor classification for 3D masks. Video replay was left for future work.
