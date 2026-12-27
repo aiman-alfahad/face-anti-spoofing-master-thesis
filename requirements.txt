@@ -1,0 +1,9 @@
+numpy
+scipy
+imutils
+dlib
+opencv-python
+tensorflow
+keras
+keras-vggface
+keras-applications

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face anti-spoofing · Master’s thesis 2020</title>
+<style>
+body{font:17px/1.6 system-ui;color:#172c42;background:#f5f7fa;max-width:980px;margin:auto;padding:4vw}
+h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.055em;line-height:1.05;margin:20px 0}
+a,small{color:#00695f}nav{display:flex;gap:20px;flex-wrap:wrap}
+section{background:white;padding:clamp(12px,3vw,34px);margin:28px 0;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px}
+img{width:100%;object-fit:contain;max-height:420px}
+table{width:100%;text-align:center;border-spacing:5px;font-size:15px}
+td{background:#e9eff5;padding:22px 4px;border-radius:6px;font-size:22px}
+td.good{background:#00695f;color:white}
+button{padding:9px 16px;border:1px solid #00695f;border-radius:20px;background:white;color:#00695f;cursor:pointer}
+button[aria-pressed=true]{background:#00695f;color:white}
+strong{font-size:24px;display:block}h2{margin-top:0}
+</style>
+<small>USTO Mohamed Boudiaf · Telecommunications Networks · 2019–2020</small>
+<h1>Face anti-spoofing</h1>
+<p>Aiman Mohammed Ali AL-Fahad &amp; Sidahmed Fayçel Amara</p>
+<nav><a href="https://github.com/aiman-alfahad/face-anti-spoofing-master-thesis">Source code</a></nav>
+<section><h2>3DMAD · Mask classification</h2>
+<div class="grid"><div>
+<button aria-pressed="true" onclick="show(false)">Images</button> <button aria-pressed="false" onclick="show(true)">% by actual class</button>
+<table><tr><th>Actual</th><th>Predicted real</th><th>Predicted mask</th></tr>
+<tr><th>Real</th><td class="good">974</td><td>0</td></tr>
+<tr><th>Mask</th><td>0</td><td class="good">474</td></tr></table>
+<a href="results/confusion.csv">Download counts</a></div>
+<div><strong>100% accuracy</strong>100% precision · 100% recall · 0% HTER
+<p>Chapter 4, Tables 1–3. The test matrix covers 1,448 images out of 4,826. The webcam scripts use a separate set of 2,364 reference vectors.</p></div></div></section>
+<section class="grid"><div><h2>Photo detection</h2><p>Three blinks enable classification. A blink requires an eye aspect ratio below 0.3 for three or more frames followed by reopening.</p><img src="figures/blink.jpg" alt="Eye landmarks"><img src="figures/photo.jpg" alt="PHOTO webcam example"></div>
+<div><h2>Face or mask?</h2><p>VGG16 extracts 512 features. The nearest reference by cosine distance determines the class.</p><img src="figures/tsne.png" alt="t-SNE of 3DMAD features"></div></section>
+<a href="figures/flow.png">Pipeline · Figure 60</a>
+<script>
+function show(percent){
+ document.querySelectorAll('td').forEach((cell,i)=>cell.textContent=percent?['100%','0%','0%','100%'][i]:[974,0,0,474][i])
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(percent)))
+}
+</script></html>
