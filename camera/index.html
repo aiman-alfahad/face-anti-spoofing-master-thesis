@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشف انتحال الوجه | تجربة الكاميرا</title>
+<style>
+body{font:17px/1.65 system-ui;background:#eff5f6;color:#102c41;margin:auto;max-width:1050px;padding:4vw}
+a{color:#00665e}nav{display:flex;gap:18px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+section{background:white;padding:24px;border-radius:18px}
+canvas{width:100%;background:#102c41;border-radius:18px;display:block;transform:scaleX(-1)}
+button{font:inherit;padding:10px 16px;border:1px solid #00665e;border-radius:10px;background:white;color:#00665e;cursor:pointer}
+button:first-child{background:#00665e;color:white}button:disabled{opacity:.5}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.2}
+#status{font-size:24px;color:#00665e;font-weight:bold}
+#status[data-alert="true"]{color:#a53716}
+#stats{font:18px monospace;direction:ltr}
+</style>
+<nav><a href="../">نتائج المذكرة</a><a href="../lab/">المختبر والمحاكاة</a><a href="https://github.com/aiman-alfahad/face-anti-spoofing-master-thesis">الكود</a></nav>
+<h1>كشف انتحال الوجه بالكاميرا</h1>
+<main>
+<div><canvas id="view" width="450" height="338"></canvas><video id="video" muted playsinline hidden></video></div>
+<section>
+<div><button id="start">تشغيل الكاميرا</button> <button id="reset" disabled>إعادة الاختبار</button> <button id="stop" disabled>إيقاف</button></div>
+<p id="status" role="status">جاهز للتجربة</p>
+<p id="stats">EAR — · 0 / 3</p>
+<p>وجّه الكاميرا إلى وجه واحد أو صورة ثابتة. قبل اكتمال ثلاث رمشات يعرض النظام «هجوم صورة». أغمض عينيك قليلًا ثم افتحهما ثلاث مرات لبدء تصنيف الوجه أو القناع.</p>
+<p>تُعالج الصورة على جهازك. يحتاج التشغيل الأول إلى تنزيل النموذج، نحو 65 ميغابايت.</p>
+</section>
+</main>
+<p>يستخدم المتصفح معالم MediaPipe للعينين وخصائص VGGFace وأقرب جار من 2,364 متجهًا. تستخدم نسخة ويندوز معالم dlib الأصلية. قد يخطئ النظام في تصنيف وجوه جديدة أو صور متحركة.</p>
+<script type="module" src="camera.js"></script>
+</html>

@@ -4,6 +4,14 @@
 
 **Identification de personnes par visage, robuste au spoofing** — Aiman Mohammed Ali AL-Fahad and Sidahmed Fayçel Amara, Université des Sciences et de la Technologie d’Oran Mohamed Boudiaf, Telecommunications Networks, 2019–2020. Supervisor M. Keche.
 
+## Live camera
+
+**[Open the camera demo](https://aiman-alfahad.github.io/face-anti-spoofing-master-thesis/camera/)** · [Model credits](camera/WEIGHTS.md)
+
+Select تشغيل الكاميرا and grant camera access. Present one face or a photo. Until three blinks are counted the output is PHOTO ATTACK. Blink slowly three times to enable real versus mask classification. Use إعادة الاختبار between subjects. Video stays in the browser. The browser uses MediaPipe eye landmarks with the same EAR rule, VGGFace weights and cosine nearest-neighbor decision. The two landmark detectors can give different EAR readings. A live face can be labeled PHOTO before completing the blink sequence.
+
+For the original dlib pipeline, download the repository ZIP, extract it, install Python 3.11 x64 with the Windows Python launcher and double-click **Start-Camera.cmd**. The launcher installs pinned packages into a dedicated environment. Press R to reset or Q to quit. The new entry point loads reference data once, resets on face loss and uses the bundled VGGFace convolution weights.
+
 ## Interactive lab
 
 [Run the simulation in your browser](https://aiman-alfahad.github.io/face-anti-spoofing-master-thesis/lab/) · [Analysis script](lab/analyze.py)
